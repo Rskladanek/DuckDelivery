@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cycg4srsq3mg3"]
+
+[ext_resource type="Script" uid="uid://eqloy45tgfcq" path="res://scripts/ui/hud.gd" id="1"]
+
+[node name="HUD" type="CanvasLayer" unique_id=74261123]
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="." unique_id=671118516]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="Root" unique_id=1992213363]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 76.0
+grow_horizontal = 2
+
+[node name="MenuButton" type="Button" parent="Root/TopBar" unique_id=916447165]
+layout_mode = 2
+text = "MENU"
+
+[node name="StatusLabel" type="Label" parent="Root/TopBar" unique_id=441389636]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Status"
+horizontal_alignment = 1
+
+[node name="SavedLabel" type="Label" parent="Root/TopBar" unique_id=1009423783]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Ducklings saved: 0/1"
+horizontal_alignment = 1
+
+[node name="BottomBar" type="PanelContainer" parent="Root" unique_id=1212489288]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -105.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Hint" type="Label" parent="Root/BottomBar" unique_id=1530870530]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Przeciągaj elementy myszką/palcem. PPM albo R podczas przeciągania = obrót."
+
+[node name="ResetButton" type="Button" parent="Root/BottomBar" unique_id=2021171812]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "RESET"
+
+[node name="StartButton" type="Button" parent="Root/BottomBar" unique_id=377714873]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "START"

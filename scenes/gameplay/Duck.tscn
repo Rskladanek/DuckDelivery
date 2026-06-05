@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://duck_entity"]
+
+[ext_resource type="Script" path="res://scripts/gameplay/duck.gd" id="1"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_duck"]
+radius = 26.0
+
+[node name="Duck" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_duck")
