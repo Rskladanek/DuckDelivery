@@ -1,0 +1,289 @@
+[gd_scene load_steps=8 format=3 uid="uid://duck_level_select"]
+
+[ext_resource type="Script" path="res://scripts/ui/level_select.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DevMenu.tscn" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(1, 0.933333, 0.760784, 0.94)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+shadow_color = Color(0.231373, 0.305882, 0.380392, 0.25)
+shadow_size = 12
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level"]
+bg_color = Color(1, 0.776471, 0.227451, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level_hover"]
+bg_color = Color(1, 0.854902, 0.376471, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level_pressed"]
+bg_color = Color(0.952941, 0.627451, 0.14902, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_message"]
+bg_color = Color(1, 1, 1, 0.62)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Sky" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 438.0
+grow_horizontal = 2
+color = Color(0.529412, 0.862745, 1, 1)
+
+[node name="Water" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -270.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.176471, 0.670588, 0.890196, 1)
+
+[node name="Grass" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -118.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.290196, 0.74902, 0.321569, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(620, 660)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "WYBÓR POZIOMU"
+horizontal_alignment = 1
+
+[node name="WorldTitleLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.145098, 0.0941176, 0.0392157, 1)
+text = "Mroczny Las"
+horizontal_alignment = 1
+
+[node name="WorldDescriptionLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.145098, 0.0941176, 0.0392157, 1)
+text = "Początek przygody."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="NavRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="PrevWorldButton" type="Button" parent="Center/Panel/Margin/VBox/NavRow"]
+custom_minimum_size = Vector2(86, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "←"
+
+[node name="NextWorldButton" type="Button" parent="Center/Panel/Margin/VBox/NavRow"]
+custom_minimum_size = Vector2(86, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "→"
+
+[node name="LevelButtonsContainer" type="GridContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="Level1Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "1"
+
+[node name="Level2Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "2"
+
+[node name="Level3Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "3"
+
+[node name="Level4Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "4"
+
+[node name="Level5Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "5"
+
+[node name="Level6Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "6"
+
+[node name="Level7Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "7"
+
+[node name="Level8Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "8"
+
+[node name="Level9Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "9"
+
+[node name="Level10Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "10"
+
+[node name="Level11Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "11"
+
+[node name="Level12Button" type="Button" parent="Center/Panel/Margin/VBox/LevelButtonsContainer"]
+custom_minimum_size = Vector2(112, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "12"
+
+[node name="MessagePanel" type="PanelContainer" parent="Center/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_message")
+
+[node name="MessageLabel" type="Label" parent="Center/Panel/Margin/VBox/MessagePanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="Center/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(250, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_level")
+theme_override_styles/hover = SubResource("StyleBoxFlat_level_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_level_pressed")
+text = "POWRÓT"
+
+[node name="DevMenu" parent="." instance=ExtResource("2")]

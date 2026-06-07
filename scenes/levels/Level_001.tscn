@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://duck_level_001"]
+[gd_scene load_steps=11 format=3 uid="uid://duck_level_001"]
 
 [ext_resource type="Script" path="res://scripts/gameplay/level_manager.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/gameplay/level_background.gd" id="2"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/gameplay/Fan.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/Bubble.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DevMenu.tscn" id="10"]
 
 [node name="Level001" type="Node2D"]
 script = ExtResource("1")
@@ -37,3 +38,5 @@ rotation = -0.349066
 position = Vector2(520, 360)
 
 [node name="HUD" parent="." instance=ExtResource("8")]
+
+[node name="DevMenu" parent="." instance=ExtResource("10")]

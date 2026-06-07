@@ -1,149 +1,2757 @@
-[gd_scene load_steps=2 format=3 uid="uid://duck_hud"]
-
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1"]
-
-[node name="HUD" type="CanvasLayer"]
-script = ExtResource("1")
-
-[node name="Root" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="TopBar" type="ColorRect" parent="Root"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 72.0
-grow_horizontal = 2
-color = Color(0.08, 0.14, 0.16, 0.92)
-
-[node name="LevelLabel" type="Label" parent="Root/TopBar"]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 10.0
-offset_right = 220.0
-offset_bottom = 40.0
-theme_override_font_sizes/font_size = 26
-text = "LEVEL 1"
-vertical_alignment = 1
-
-[node name="StatusLabel" type="Label" parent="Root/TopBar"]
-layout_mode = 0
-offset_left = 250.0
-offset_top = 10.0
-offset_right = 780.0
-offset_bottom = 40.0
-theme_override_font_sizes/font_size = 22
-text = "Ustaw trasę dla kaczuszek"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SavedLabel" type="Label" parent="Root/TopBar"]
-layout_mode = 0
-offset_left = 820.0
-offset_top = 10.0
-offset_right = 1040.0
-offset_bottom = 40.0
-theme_override_font_sizes/font_size = 22
-text = "Kaczki: 0/1"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="StarsLabel" type="Label" parent="Root/TopBar"]
-layout_mode = 0
-offset_left = 1050.0
-offset_top = 10.0
-offset_right = 1160.0
-offset_bottom = 40.0
-theme_override_font_sizes/font_size = 22
-text = "★ 0/3"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="MenuButton" type="Button" parent="Root/TopBar"]
-layout_mode = 0
-offset_left = 1170.0
-offset_top = 12.0
-offset_right = 1260.0
-offset_bottom = 58.0
-theme_override_font_sizes/font_size = 18
-text = "MENU"
-
-[node name="BottomBar" type="ColorRect" parent="Root"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -92.0
-grow_horizontal = 2
-grow_vertical = 0
-color = Color(0.08, 0.14, 0.16, 0.92)
-
-[node name="Hint" type="Label" parent="Root/BottomBar"]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 12.0
-offset_right = 720.0
-offset_bottom = 80.0
-theme_override_font_sizes/font_size = 18
-text = "Przeciągaj elementy. PPM albo R = obrót."
-vertical_alignment = 1
-
-[node name="ResetButton" type="Button" parent="Root/BottomBar"]
-layout_mode = 0
-offset_left = 800.0
-offset_top = 18.0
-offset_right = 970.0
-offset_bottom = 74.0
-theme_override_font_sizes/font_size = 24
-text = "RESET"
-
-[node name="StartButton" type="Button" parent="Root/BottomBar"]
-layout_mode = 0
-offset_left = 1000.0
-offset_top = 14.0
-offset_right = 1250.0
-offset_bottom = 78.0
-theme_override_font_sizes/font_size = 32
-text = "START"
-
-[node name="WinPanel" type="PanelContainer" parent="Root"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -230.0
-offset_top = -120.0
-offset_right = 230.0
-offset_bottom = 120.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="WinBox" type="VBoxContainer" parent="Root/WinPanel"]
-layout_mode = 2
-
-[node name="WinTitle" type="Label" parent="Root/WinPanel/WinBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 34
-text = "Poziom ukończony!"
-horizontal_alignment = 1
-
-[node name="WinText" type="Label" parent="Root/WinPanel/WinBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Kaczuszki wróciły do domu."
-horizontal_alignment = 1
-
-[node name="WinResetButton" type="Button" parent="Root/WinPanel/WinBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Zagraj ponownie"
+{
+  "levels": [
+	{
+	  "id": 1,
+	  "name": "Zagubiona w lesie",
+	  "world": "dark_forest",
+	  "hint": "Zbuduj prosty most do domu.",
+	  "layout_type": "simple_bridge",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		105,
+		440
+	  ],
+	  "home_position": [
+		1130,
+		450
+	  ],
+	  "available_items": {
+		"plank": 2,
+		"lily_pad": 0,
+		"fan": 0,
+		"bubble": 0
+	  },
+	  "star_positions": [
+		[
+		  360,
+		  400
+		],
+		[
+		  680,
+		  390
+		],
+		[
+		  980,
+		  420
+		]
+	  ],
+	  "obstacles": [],
+	  "placed_static_elements": [
+		{
+		  "type": "plank",
+		  "position": [
+			620,
+			482
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "difficulty": 1,
+	  "game_mode": "route_puzzle"
+	},
+	{
+	  "id": 2,
+	  "name": "Leśna rzeczka",
+	  "world": "dark_forest",
+	  "hint": "Przejdź nad kamieniem i pomóż kaczce odbić się dalej.",
+	  "layout_type": "small_gap",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		120,
+		455
+	  ],
+	  "home_position": [
+		1080,
+		430
+	  ],
+	  "available_items": {
+		"plank": 2,
+		"lily_pad": 1,
+		"fan": 0,
+		"bubble": 0
+	  },
+	  "star_positions": [
+		[
+		  350,
+		  390
+		],
+		[
+		  650,
+		  350
+		],
+		[
+		  930,
+		  400
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "rock",
+		  "position": [
+			535,
+			472
+		  ],
+		  "size": [
+			70,
+			70
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 1,
+	  "game_mode": "route_puzzle"
+	},
+	{
+	  "id": 3,
+	  "name": "Między drzewami",
+	  "world": "dark_forest",
+	  "hint": "Przytrzymaj ekran, żeby unieść bańkę i doleć do domu.",
+	  "layout_type": "bounce_up",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		110,
+		470
+	  ],
+	  "home_position": [
+		1040,
+		335
+	  ],
+	  "available_items": {
+		"plank": 2,
+		"lily_pad": 2,
+		"fan": 0,
+		"bubble": 0
+	  },
+	  "star_positions": [
+		[
+		  330,
+		  410
+		],
+		[
+		  620,
+		  300
+		],
+		[
+		  920,
+		  320
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "wall",
+		  "position": [
+			575,
+			430
+		  ],
+		  "size": [
+			44,
+			175
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [
+		{
+		  "type": "plank",
+		  "position": [
+			880,
+			392
+		  ],
+		  "rotation": -10
+		}
+	  ],
+	  "difficulty": 1,
+	  "game_mode": "bubble_flight",
+	  "bubble_flight": {
+		"start_position": [
+		  120,
+		  360
+		],
+		"goal_position": [
+		  1140,
+		  300
+		],
+		"obstacles": [
+		  {
+			"position": [
+			  420,
+			  260
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  680,
+			  420
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  900,
+			  250
+			],
+			"size": [
+			  60,
+			  160
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			320,
+			260
+		  ],
+		  [
+			620,
+			360
+		  ],
+		  [
+			980,
+			220
+		  ]
+		]
+	  }
+	},
+	{
+	  "id": 4,
+	  "name": "Wyjście z lasu",
+	  "world": "dark_forest",
+	  "hint": "Skacz po platformach do góry i dotrzyj do mamy.",
+	  "layout_type": "controlled_drop",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		170,
+		285
+	  ],
+	  "home_position": [
+		1120,
+		505
+	  ],
+	  "available_items": {
+		"plank": 3,
+		"lily_pad": 1,
+		"fan": 0,
+		"bubble": 0
+	  },
+	  "star_positions": [
+		[
+		  330,
+		  300
+		],
+		[
+		  660,
+		  390
+		],
+		[
+		  990,
+		  475
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "ceiling_block",
+		  "position": [
+			715,
+			185
+		  ],
+		  "size": [
+			390,
+			42
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [
+		{
+		  "type": "plank",
+		  "position": [
+			430,
+			360
+		  ],
+		  "rotation": 12
+		}
+	  ],
+	  "difficulty": 2,
+	  "game_mode": "tower_jump",
+	  "tower_jump": {
+		"world_height": 1400,
+		"start_position": [
+		  160,
+		  620
+		],
+		"goal_position": [
+		  1080,
+		  120
+		],
+		"platforms": [
+		  {
+			"position": [
+			  160,
+			  660
+			],
+			"size": [
+			  260,
+			  28
+			]
+		  },
+		  {
+			"position": [
+			  360,
+			  560
+			],
+			"size": [
+			  190,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  620,
+			  465
+			],
+			"size": [
+			  190,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  850,
+			  355
+			],
+			"size": [
+			  190,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  1080,
+			  235
+			],
+			"size": [
+			  240,
+			  26
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			360,
+			520
+		  ],
+		  [
+			620,
+			425
+		  ],
+		  [
+			850,
+			315
+		  ]
+		]
+	  }
+	},
+	{
+	  "id": 5,
+	  "name": "Ciemne wejście",
+	  "world": "cave",
+	  "hint": "Obracaj rury i połącz start z domkiem.",
+	  "layout_type": "cave_tunnel",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		135,
+		430
+	  ],
+	  "home_position": [
+		1110,
+		460
+	  ],
+	  "available_items": {
+		"plank": 3,
+		"lily_pad": 1,
+		"fan": 0,
+		"bubble": 0
+	  },
+	  "star_positions": [
+		[
+		  330,
+		  455
+		],
+		[
+		  650,
+		  420
+		],
+		[
+		  965,
+		  445
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "ceiling_block",
+		  "position": [
+			560,
+			300
+		  ],
+		  "size": [
+			420,
+			46
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "floor_block",
+		  "position": [
+			615,
+			545
+		  ],
+		  "size": [
+			300,
+			42
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 2,
+	  "game_mode": "pipe_connect",
+	  "pipe_connect": {
+		"grid_size": [
+		  4,
+		  4
+		],
+		"start_cell": [
+		  0,
+		  1
+		],
+		"goal_cell": [
+		  3,
+		  2
+		],
+		"tiles": [
+		  {
+			"cell": [
+			  0,
+			  1
+			],
+			"type": "straight",
+			"rotation": 0,
+			"locked": true
+		  },
+		  {
+			"cell": [
+			  1,
+			  1
+			],
+			"type": "corner",
+			"rotation": 0
+		  },
+		  {
+			"cell": [
+			  1,
+			  2
+			],
+			"type": "corner",
+			"rotation": 180
+		  },
+		  {
+			"cell": [
+			  2,
+			  2
+			],
+			"type": "straight",
+			"rotation": 90
+		  },
+		  {
+			"cell": [
+			  3,
+			  2
+			],
+			"type": "straight",
+			"rotation": 0,
+			"locked": true
+		  }
+		],
+		"move_limit": 12
+	  }
+	},
+	{
+	  "id": 6,
+	  "name": "Kamienna komnata",
+	  "world": "cave",
+	  "hint": "Zrób rampę i wydostań kaczkę z kamiennej komnaty.",
+	  "layout_type": "ramp_to_high_home",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		165,
+		500
+	  ],
+	  "home_position": [
+		1030,
+		335
+	  ],
+	  "available_items": {
+		"plank": 3,
+		"lily_pad": 2,
+		"fan": 0,
+		"bubble": 0
+	  },
+	  "star_positions": [
+		[
+		  350,
+		  455
+		],
+		[
+		  650,
+		  345
+		],
+		[
+		  910,
+		  315
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "wall",
+		  "position": [
+			680,
+			440
+		  ],
+		  "size": [
+			44,
+			150
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "platform",
+		  "position": [
+			900,
+			395
+		  ],
+		  "size": [
+			190,
+			26
+		  ],
+		  "rotation": -8
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 2,
+	  "game_mode": "route_puzzle"
+	},
+	{
+	  "id": 7,
+	  "name": "Kryształowy staw",
+	  "world": "cave",
+	  "hint": "Przytrzymaj ekran, żeby unieść bańkę i doleć do domu.",
+	  "layout_type": "platform_bounce",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		115,
+		400
+	  ],
+	  "home_position": [
+		1130,
+		360
+	  ],
+	  "available_items": {
+		"plank": 3,
+		"lily_pad": 2,
+		"fan": 1,
+		"bubble": 0
+	  },
+	  "star_positions": [
+		[
+		  325,
+		  350
+		],
+		[
+		  630,
+		  285
+		],
+		[
+		  950,
+		  340
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "platform",
+		  "position": [
+			455,
+			425
+		  ],
+		  "size": [
+			190,
+			26
+		  ],
+		  "rotation": -7
+		},
+		{
+		  "type": "platform",
+		  "position": [
+			790,
+			345
+		  ],
+		  "size": [
+			190,
+			26
+		  ],
+		  "rotation": 8
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 3,
+	  "game_mode": "bubble_flight",
+	  "bubble_flight": {
+		"start_position": [
+		  120,
+		  360
+		],
+		"goal_position": [
+		  1140,
+		  310
+		],
+		"obstacles": [
+		  {
+			"position": [
+			  420,
+			  280
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  680,
+			  400
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  900,
+			  260
+			],
+			"size": [
+			  60,
+			  160
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			320,
+			280
+		  ],
+		  [
+			620,
+			360
+		  ],
+		  [
+			980,
+			230
+		  ]
+		]
+	  }
+	},
+	{
+	  "id": 8,
+	  "name": "Droga ku światłu",
+	  "world": "cave",
+	  "hint": "Skacz po platformach do góry i dotrzyj do mamy.",
+	  "layout_type": "plank_lily_exit",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		230,
+		295
+	  ],
+	  "home_position": [
+		1115,
+		480
+	  ],
+	  "available_items": {
+		"plank": 3,
+		"lily_pad": 2,
+		"fan": 1,
+		"bubble": 0
+	  },
+	  "star_positions": [
+		[
+		  380,
+		  320
+		],
+		[
+		  700,
+		  390
+		],
+		[
+		  980,
+		  455
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "rock",
+		  "position": [
+			570,
+			430
+		  ],
+		  "size": [
+			95,
+			95
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "ceiling_block",
+		  "position": [
+			830,
+			225
+		  ],
+		  "size": [
+			260,
+			38
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [
+		{
+		  "type": "plank",
+		  "position": [
+			360,
+			355
+		  ],
+		  "rotation": 16
+		}
+	  ],
+	  "difficulty": 3,
+	  "game_mode": "tower_jump",
+	  "tower_jump": {
+		"world_height": 1500,
+		"start_position": [
+		  150,
+		  630
+		],
+		"goal_position": [
+		  1060,
+		  95
+		],
+		"platforms": [
+		  {
+			"position": [
+			  150,
+			  670
+			],
+			"size": [
+			  260,
+			  28
+			]
+		  },
+		  {
+			"position": [
+			  350,
+			  570
+			],
+			"size": [
+			  170,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  590,
+			  485
+			],
+			"size": [
+			  170,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  800,
+			  380
+			],
+			"size": [
+			  170,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  1010,
+			  280
+			],
+			"size": [
+			  170,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  1060,
+			  185
+			],
+			"size": [
+			  230,
+			  26
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			350,
+			530
+		  ],
+		  [
+			800,
+			340
+		  ],
+		  [
+			1010,
+			240
+		  ]
+		]
+	  }
+	},
+	{
+	  "id": 9,
+	  "name": "Pierwsze kwiaty",
+	  "world": "meadow",
+	  "hint": "Obracaj rury i połącz start z domkiem.",
+	  "layout_type": "bubble_intro",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		105,
+		420
+	  ],
+	  "home_position": [
+		1120,
+		430
+	  ],
+	  "available_items": {
+		"plank": 3,
+		"lily_pad": 1,
+		"fan": 0,
+		"bubble": 1
+	  },
+	  "star_positions": [
+		[
+		  350,
+		  395
+		],
+		[
+		  640,
+		  275
+		],
+		[
+		  990,
+		  405
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "rock",
+		  "position": [
+			760,
+			470
+		  ],
+		  "size": [
+			75,
+			75
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 3,
+	  "game_mode": "pipe_connect",
+	  "pipe_connect": {
+		"grid_size": [
+		  4,
+		  4
+		],
+		"start_cell": [
+		  0,
+		  1
+		],
+		"goal_cell": [
+		  3,
+		  2
+		],
+		"tiles": [
+		  {
+			"cell": [
+			  0,
+			  1
+			],
+			"type": "straight",
+			"rotation": 0,
+			"locked": true
+		  },
+		  {
+			"cell": [
+			  1,
+			  1
+			],
+			"type": "corner",
+			"rotation": 180
+		  },
+		  {
+			"cell": [
+			  1,
+			  2
+			],
+			"type": "corner",
+			"rotation": 0
+		  },
+		  {
+			"cell": [
+			  2,
+			  2
+			],
+			"type": "straight",
+			"rotation": 0
+		  },
+		  {
+			"cell": [
+			  3,
+			  2
+			],
+			"type": "straight",
+			"rotation": 0,
+			"locked": true
+		  }
+		],
+		"move_limit": 12
+	  }
+	},
+	{
+	  "id": 10,
+	  "name": "Wiatr nad łąką",
+	  "world": "meadow",
+	  "hint": "Użyj bańki, żeby przejść nad przeszkodą.",
+	  "layout_type": "bubble_over_wall",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		145,
+		470
+	  ],
+	  "home_position": [
+		1080,
+		355
+	  ],
+	  "available_items": {
+		"plank": 3,
+		"lily_pad": 1,
+		"fan": 1,
+		"bubble": 2
+	  },
+	  "star_positions": [
+		[
+		  350,
+		  420
+		],
+		[
+		  665,
+		  285
+		],
+		[
+		  960,
+		  340
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "wall",
+		  "position": [
+			615,
+			430
+		  ],
+		  "size": [
+			48,
+			185
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "platform",
+		  "position": [
+			875,
+			405
+		  ],
+		  "size": [
+			180,
+			26
+		  ],
+		  "rotation": -6
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 4,
+	  "game_mode": "route_puzzle"
+	},
+	{
+	  "id": 11,
+	  "name": "Motylkowa polana",
+	  "world": "meadow",
+	  "hint": "Przytrzymaj ekran, żeby unieść bańkę i doleć do domu.",
+	  "layout_type": "high_home",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		185,
+		500
+	  ],
+	  "home_position": [
+		1000,
+		305
+	  ],
+	  "available_items": {
+		"plank": 3,
+		"lily_pad": 2,
+		"fan": 1,
+		"bubble": 2
+	  },
+	  "star_positions": [
+		[
+		  350,
+		  455
+		],
+		[
+		  620,
+		  320
+		],
+		[
+		  900,
+		  290
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "platform",
+		  "position": [
+			520,
+			445
+		  ],
+		  "size": [
+			190,
+			26
+		  ],
+		  "rotation": -12
+		},
+		{
+		  "type": "wall",
+		  "position": [
+			760,
+			385
+		  ],
+		  "size": [
+			42,
+			130
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 4,
+	  "game_mode": "bubble_flight",
+	  "bubble_flight": {
+		"start_position": [
+		  120,
+		  360
+		],
+		"goal_position": [
+		  1140,
+		  320
+		],
+		"obstacles": [
+		  {
+			"position": [
+			  420,
+			  300
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  680,
+			  380
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  900,
+			  270
+			],
+			"size": [
+			  60,
+			  160
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			320,
+			300
+		  ],
+		  [
+			620,
+			360
+		  ],
+		  [
+			980,
+			240
+		  ]
+		]
+	  }
+	},
+	{
+	  "id": 12,
+	  "name": "Słoneczna ścieżka",
+	  "world": "meadow",
+	  "hint": "Skacz po platformach do góry i dotrzyj do mamy.",
+	  "layout_type": "two_ducks_wide_route",
+	  "duck_count": 2,
+	  "required_ducks": 2,
+	  "start_position": [
+		115,
+		405
+	  ],
+	  "home_position": [
+		1120,
+		455
+	  ],
+	  "available_items": {
+		"plank": 4,
+		"lily_pad": 2,
+		"fan": 1,
+		"bubble": 1
+	  },
+	  "star_positions": [
+		[
+		  340,
+		  375
+		],
+		[
+		  675,
+		  340
+		],
+		[
+		  1000,
+		  430
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "rock",
+		  "position": [
+			510,
+			475
+		  ],
+		  "size": [
+			78,
+			78
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "wall",
+		  "position": [
+			790,
+			430
+		  ],
+		  "size": [
+			42,
+			130
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 4,
+	  "game_mode": "tower_jump",
+	  "tower_jump": {
+		"world_height": 1550,
+		"start_position": [
+		  170,
+		  640
+		],
+		"goal_position": [
+		  1040,
+		  85
+		],
+		"platforms": [
+		  {
+			"position": [
+			  170,
+			  680
+			],
+			"size": [
+			  270,
+			  28
+			]
+		  },
+		  {
+			"position": [
+			  410,
+			  585
+			],
+			"size": [
+			  170,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  690,
+			  500
+			],
+			"size": [
+			  170,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  940,
+			  405
+			],
+			"size": [
+			  170,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  700,
+			  300
+			],
+			"size": [
+			  170,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  1040,
+			  190
+			],
+			"size": [
+			  240,
+			  26
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			410,
+			545
+		  ],
+		  [
+			940,
+			365
+		  ],
+		  [
+			700,
+			260
+		  ]
+		]
+	  }
+	},
+	{
+	  "id": 13,
+	  "name": "Gorąca rzeka",
+	  "world": "hell",
+	  "hint": "Obracaj rury i połącz start z domkiem.",
+	  "layout_type": "hell_arc",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		100,
+		440
+	  ],
+	  "home_position": [
+		1180,
+		420
+	  ],
+	  "available_items": {
+		"plank": 4,
+		"lily_pad": 2,
+		"fan": 1,
+		"bubble": 1
+	  },
+	  "star_positions": [
+		[
+		  350,
+		  395
+		],
+		[
+		  650,
+		  300
+		],
+		[
+		  1010,
+		  395
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "floor_block",
+		  "position": [
+			555,
+			535
+		  ],
+		  "size": [
+			240,
+			44
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "wall",
+		  "position": [
+			810,
+			430
+		  ],
+		  "size": [
+			44,
+			160
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 5,
+	  "game_mode": "pipe_connect",
+	  "pipe_connect": {
+		"grid_size": [
+		  4,
+		  4
+		],
+		"start_cell": [
+		  0,
+		  1
+		],
+		"goal_cell": [
+		  3,
+		  2
+		],
+		"tiles": [
+		  {
+			"cell": [
+			  0,
+			  1
+			],
+			"type": "straight",
+			"rotation": 0,
+			"locked": true
+		  },
+		  {
+			"cell": [
+			  1,
+			  1
+			],
+			"type": "corner",
+			"rotation": 0
+		  },
+		  {
+			"cell": [
+			  1,
+			  2
+			],
+			"type": "corner",
+			"rotation": 180
+		  },
+		  {
+			"cell": [
+			  2,
+			  2
+			],
+			"type": "straight",
+			"rotation": 0
+		  },
+		  {
+			"cell": [
+			  3,
+			  2
+			],
+			"type": "straight",
+			"rotation": 0,
+			"locked": true
+		  }
+		],
+		"move_limit": 12
+	  }
+	},
+	{
+	  "id": 14,
+	  "name": "Most nad lawą",
+	  "world": "hell",
+	  "hint": "Omiń lawową strefę, korzystając z rampy i lilii.",
+	  "layout_type": "lava_bypass",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		120,
+		460
+	  ],
+	  "home_position": [
+		1090,
+		370
+	  ],
+	  "available_items": {
+		"plank": 4,
+		"lily_pad": 2,
+		"fan": 1,
+		"bubble": 1
+	  },
+	  "star_positions": [
+		[
+		  330,
+		  425
+		],
+		[
+		  655,
+		  320
+		],
+		[
+		  960,
+		  355
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "floor_block",
+		  "position": [
+			600,
+			535
+		  ],
+		  "size": [
+			360,
+			50
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "platform",
+		  "position": [
+			850,
+			415
+		  ],
+		  "size": [
+			190,
+			26
+		  ],
+		  "rotation": -10
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 5,
+	  "game_mode": "route_puzzle"
+	},
+	{
+	  "id": 15,
+	  "name": "Ognista jama",
+	  "world": "hell",
+	  "hint": "Przytrzymaj ekran, żeby unieść bańkę i doleć do domu.",
+	  "layout_type": "high_arc",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		130,
+		285
+	  ],
+	  "home_position": [
+		1110,
+		325
+	  ],
+	  "available_items": {
+		"plank": 4,
+		"lily_pad": 2,
+		"fan": 2,
+		"bubble": 1
+	  },
+	  "star_positions": [
+		[
+		  330,
+		  285
+		],
+		[
+		  650,
+		  250
+		],
+		[
+		  970,
+		  310
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "ceiling_block",
+		  "position": [
+			570,
+			180
+		  ],
+		  "size": [
+			260,
+			38
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "floor_block",
+		  "position": [
+			660,
+			515
+		  ],
+		  "size": [
+			330,
+			50
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "wall",
+		  "position": [
+			890,
+			395
+		  ],
+		  "size": [
+			44,
+			140
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 5,
+	  "game_mode": "bubble_flight",
+	  "bubble_flight": {
+		"start_position": [
+		  120,
+		  360
+		],
+		"goal_position": [
+		  1140,
+		  300
+		],
+		"obstacles": [
+		  {
+			"position": [
+			  420,
+			  260
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  680,
+			  420
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  900,
+			  250
+			],
+			"size": [
+			  60,
+			  160
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			320,
+			260
+		  ],
+		  [
+			620,
+			360
+		  ],
+		  [
+			980,
+			220
+		  ]
+		]
+	  }
+	},
+	{
+	  "id": 16,
+	  "name": "Wyjście z piekła",
+	  "world": "hell",
+	  "hint": "Skacz po platformach do góry i dotrzyj do mamy.",
+	  "layout_type": "two_ducks_precision",
+	  "duck_count": 2,
+	  "required_ducks": 2,
+	  "start_position": [
+		150,
+		430
+	  ],
+	  "home_position": [
+		1130,
+		345
+	  ],
+	  "available_items": {
+		"plank": 5,
+		"lily_pad": 2,
+		"fan": 2,
+		"bubble": 1
+	  },
+	  "star_positions": [
+		[
+		  340,
+		  400
+		],
+		[
+		  640,
+		  310
+		],
+		[
+		  980,
+		  330
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "wall",
+		  "position": [
+			560,
+			420
+		  ],
+		  "size": [
+			42,
+			155
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "wall",
+		  "position": [
+			780,
+			330
+		  ],
+		  "size": [
+			42,
+			150
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "platform",
+		  "position": [
+			940,
+			400
+		  ],
+		  "size": [
+			180,
+			24
+		  ],
+		  "rotation": -8
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 6,
+	  "game_mode": "tower_jump",
+	  "tower_jump": {
+		"world_height": 1450,
+		"start_position": [
+		  160,
+		  630
+		],
+		"goal_position": [
+		  1080,
+		  110
+		],
+		"platforms": [
+		  {
+			"position": [
+			  160,
+			  670
+			],
+			"size": [
+			  260,
+			  28
+			]
+		  },
+		  {
+			"position": [
+			  360,
+			  546
+			],
+			"size": [
+			  185,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  610,
+			  451
+			],
+			"size": [
+			  185,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  840,
+			  346
+			],
+			"size": [
+			  185,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  1080,
+			  235
+			],
+			"size": [
+			  235,
+			  26
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			360,
+			506
+		  ],
+		  [
+			610,
+			411
+		  ],
+		  [
+			840,
+			306
+		  ]
+		]
+	  }
+	},
+	{
+	  "id": 17,
+	  "name": "Wśród chmur",
+	  "world": "sky",
+	  "hint": "Obracaj rury i połącz start z domkiem.",
+	  "layout_type": "sky_lift",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		120,
+		510
+	  ],
+	  "home_position": [
+		1040,
+		285
+	  ],
+	  "available_items": {
+		"plank": 3,
+		"lily_pad": 1,
+		"fan": 1,
+		"bubble": 3
+	  },
+	  "star_positions": [
+		[
+		  330,
+		  460
+		],
+		[
+		  610,
+		  300
+		],
+		[
+		  930,
+		  275
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "platform",
+		  "position": [
+			455,
+			420
+		  ],
+		  "size": [
+			210,
+			26
+		  ],
+		  "rotation": -8
+		},
+		{
+		  "type": "ceiling_block",
+		  "position": [
+			780,
+			190
+		  ],
+		  "size": [
+			280,
+			38
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 6,
+	  "game_mode": "pipe_connect",
+	  "pipe_connect": {
+		"grid_size": [
+		  4,
+		  4
+		],
+		"start_cell": [
+		  0,
+		  1
+		],
+		"goal_cell": [
+		  3,
+		  2
+		],
+		"tiles": [
+		  {
+			"cell": [
+			  0,
+			  1
+			],
+			"type": "straight",
+			"rotation": 0,
+			"locked": true
+		  },
+		  {
+			"cell": [
+			  1,
+			  1
+			],
+			"type": "corner",
+			"rotation": 180
+		  },
+		  {
+			"cell": [
+			  1,
+			  2
+			],
+			"type": "corner",
+			"rotation": 0
+		  },
+		  {
+			"cell": [
+			  2,
+			  2
+			],
+			"type": "straight",
+			"rotation": 90
+		  },
+		  {
+			"cell": [
+			  3,
+			  2
+			],
+			"type": "straight",
+			"rotation": 0,
+			"locked": true
+		  }
+		],
+		"move_limit": 12
+	  }
+	},
+	{
+	  "id": 18,
+	  "name": "Tęczowy podmuch",
+	  "world": "sky",
+	  "hint": "Wentylator przesunie bańkę w stronę domu.",
+	  "layout_type": "fan_push_bubble",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		105,
+		455
+	  ],
+	  "home_position": [
+		1120,
+		320
+	  ],
+	  "available_items": {
+		"plank": 3,
+		"lily_pad": 1,
+		"fan": 2,
+		"bubble": 2
+	  },
+	  "star_positions": [
+		[
+		  325,
+		  420
+		],
+		[
+		  640,
+		  285
+		],
+		[
+		  990,
+		  310
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "wall",
+		  "position": [
+			635,
+			395
+		  ],
+		  "size": [
+			44,
+			175
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "platform",
+		  "position": [
+			900,
+			365
+		  ],
+		  "size": [
+			190,
+			24
+		  ],
+		  "rotation": 6
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 6,
+	  "game_mode": "route_puzzle"
+	},
+	{
+	  "id": 19,
+	  "name": "Złote niebo",
+	  "world": "sky",
+	  "hint": "Przytrzymaj ekran, żeby unieść bańkę i doleć do domu.",
+	  "layout_type": "fan_bubble_high_home",
+	  "duck_count": 1,
+	  "required_ducks": 1,
+	  "start_position": [
+		200,
+		520
+	  ],
+	  "home_position": [
+		1125,
+		250
+	  ],
+	  "available_items": {
+		"plank": 3,
+		"lily_pad": 2,
+		"fan": 2,
+		"bubble": 2
+	  },
+	  "star_positions": [
+		[
+		  360,
+		  455
+		],
+		[
+		  680,
+		  270
+		],
+		[
+		  1010,
+		  245
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "wall",
+		  "position": [
+			570,
+			400
+		  ],
+		  "size": [
+			44,
+			200
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "ceiling_block",
+		  "position": [
+			900,
+			165
+		  ],
+		  "size": [
+			260,
+			36
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 7,
+	  "game_mode": "bubble_flight",
+	  "bubble_flight": {
+		"start_position": [
+		  120,
+		  360
+		],
+		"goal_position": [
+		  1140,
+		  310
+		],
+		"obstacles": [
+		  {
+			"position": [
+			  420,
+			  280
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  680,
+			  400
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  900,
+			  260
+			],
+			"size": [
+			  60,
+			  160
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			320,
+			280
+		  ],
+		  [
+			620,
+			360
+		  ],
+		  [
+			980,
+			230
+		  ]
+		]
+	  }
+	},
+	{
+	  "id": 20,
+	  "name": "Brama z obłoków",
+	  "world": "sky",
+	  "hint": "Skacz po platformach do góry i dotrzyj do mamy.",
+	  "layout_type": "three_ducks_sky_gate",
+	  "duck_count": 3,
+	  "required_ducks": 3,
+	  "start_position": [
+		120,
+		410
+	  ],
+	  "home_position": [
+		1100,
+		360
+	  ],
+	  "available_items": {
+		"plank": 5,
+		"lily_pad": 2,
+		"fan": 2,
+		"bubble": 2
+	  },
+	  "star_positions": [
+		[
+		  320,
+		  375
+		],
+		[
+		  640,
+		  285
+		],
+		[
+		  980,
+		  345
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "platform",
+		  "position": [
+			430,
+			455
+		  ],
+		  "size": [
+			200,
+			26
+		  ],
+		  "rotation": -7
+		},
+		{
+		  "type": "wall",
+		  "position": [
+			700,
+			380
+		  ],
+		  "size": [
+			44,
+			165
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "platform",
+		  "position": [
+			930,
+			405
+		  ],
+		  "size": [
+			200,
+			26
+		  ],
+		  "rotation": 8
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 7,
+	  "game_mode": "tower_jump",
+	  "tower_jump": {
+		"world_height": 1450,
+		"start_position": [
+		  160,
+		  630
+		],
+		"goal_position": [
+		  1080,
+		  110
+		],
+		"platforms": [
+		  {
+			"position": [
+			  160,
+			  670
+			],
+			"size": [
+			  260,
+			  28
+			]
+		  },
+		  {
+			"position": [
+			  360,
+			  538
+			],
+			"size": [
+			  185,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  610,
+			  443
+			],
+			"size": [
+			  185,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  840,
+			  338
+			],
+			"size": [
+			  185,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  1080,
+			  235
+			],
+			"size": [
+			  235,
+			  26
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			360,
+			498
+		  ],
+		  [
+			610,
+			403
+		  ],
+		  [
+			840,
+			298
+		  ]
+		]
+	  }
+	},
+	{
+	  "id": 21,
+	  "name": "Znana woda",
+	  "world": "homecoming",
+	  "hint": "Obracaj rury i połącz start z domkiem.",
+	  "layout_type": "home_mix_easy",
+	  "duck_count": 2,
+	  "required_ducks": 2,
+	  "start_position": [
+		115,
+		440
+	  ],
+	  "home_position": [
+		1140,
+		445
+	  ],
+	  "available_items": {
+		"plank": 4,
+		"lily_pad": 2,
+		"fan": 1,
+		"bubble": 1
+	  },
+	  "star_positions": [
+		[
+		  340,
+		  405
+		],
+		[
+		  660,
+		  330
+		],
+		[
+		  1010,
+		  420
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "rock",
+		  "position": [
+			565,
+			475
+		  ],
+		  "size": [
+			82,
+			82
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "platform",
+		  "position": [
+			850,
+			420
+		  ],
+		  "size": [
+			180,
+			24
+		  ],
+		  "rotation": -6
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 7,
+	  "game_mode": "pipe_connect",
+	  "pipe_connect": {
+		"grid_size": [
+		  4,
+		  4
+		],
+		"start_cell": [
+		  0,
+		  1
+		],
+		"goal_cell": [
+		  3,
+		  2
+		],
+		"tiles": [
+		  {
+			"cell": [
+			  0,
+			  1
+			],
+			"type": "straight",
+			"rotation": 0,
+			"locked": true
+		  },
+		  {
+			"cell": [
+			  1,
+			  1
+			],
+			"type": "corner",
+			"rotation": 0
+		  },
+		  {
+			"cell": [
+			  1,
+			  2
+			],
+			"type": "corner",
+			"rotation": 180
+		  },
+		  {
+			"cell": [
+			  2,
+			  2
+			],
+			"type": "straight",
+			"rotation": 0
+		  },
+		  {
+			"cell": [
+			  3,
+			  2
+			],
+			"type": "straight",
+			"rotation": 0,
+			"locked": true
+		  }
+		],
+		"move_limit": 12
+	  }
+	},
+	{
+	  "id": 22,
+	  "name": "Blisko domu",
+	  "world": "homecoming",
+	  "hint": "Dwie kaczki startują z różnych wysokości. Zrób wspólną trasę.",
+	  "layout_type": "two_ducks_split_height",
+	  "duck_count": 2,
+	  "required_ducks": 2,
+	  "start_position": [
+		170,
+		360
+	  ],
+	  "home_position": [
+		1060,
+		500
+	  ],
+	  "available_items": {
+		"plank": 5,
+		"lily_pad": 2,
+		"fan": 1,
+		"bubble": 1
+	  },
+	  "star_positions": [
+		[
+		  350,
+		  340
+		],
+		[
+		  650,
+		  410
+		],
+		[
+		  945,
+		  475
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "ceiling_block",
+		  "position": [
+			525,
+			250
+		  ],
+		  "size": [
+			260,
+			38
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "wall",
+		  "position": [
+			765,
+			430
+		  ],
+		  "size": [
+			42,
+			145
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "rock",
+		  "position": [
+			970,
+			535
+		  ],
+		  "size": [
+			70,
+			70
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 8,
+	  "game_mode": "route_puzzle"
+	},
+	{
+	  "id": 23,
+	  "name": "Ostatnia ścieżka",
+	  "world": "homecoming",
+	  "hint": "Przytrzymaj ekran, żeby unieść bańkę i doleć do domu.",
+	  "layout_type": "star_route_finale",
+	  "duck_count": 3,
+	  "required_ducks": 3,
+	  "start_position": [
+		115,
+		390
+	  ],
+	  "home_position": [
+		1110,
+		330
+	  ],
+	  "available_items": {
+		"plank": 4,
+		"lily_pad": 2,
+		"fan": 2,
+		"bubble": 2
+	  },
+	  "star_positions": [
+		[
+		  330,
+		  360
+		],
+		[
+		  635,
+		  260
+		],
+		[
+		  990,
+		  315
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "wall",
+		  "position": [
+			500,
+			395
+		  ],
+		  "size": [
+			42,
+			165
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "platform",
+		  "position": [
+			745,
+			335
+		  ],
+		  "size": [
+			200,
+			26
+		  ],
+		  "rotation": -9
+		},
+		{
+		  "type": "ceiling_block",
+		  "position": [
+			930,
+			200
+		  ],
+		  "size": [
+			250,
+			38
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [],
+	  "difficulty": 8,
+	  "game_mode": "bubble_flight",
+	  "bubble_flight": {
+		"start_position": [
+		  120,
+		  360
+		],
+		"goal_position": [
+		  1140,
+		  320
+		],
+		"obstacles": [
+		  {
+			"position": [
+			  420,
+			  300
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  680,
+			  380
+			],
+			"size": [
+			  60,
+			  180
+			]
+		  },
+		  {
+			"position": [
+			  900,
+			  270
+			],
+			"size": [
+			  60,
+			  160
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			320,
+			300
+		  ],
+		  [
+			620,
+			360
+		  ],
+		  [
+			980,
+			240
+		  ]
+		]
+	  }
+	},
+	{
+	  "id": 24,
+	  "name": "Mama",
+	  "world": "homecoming",
+	  "hint": "Skacz po platformach do góry i dotrzyj do mamy.",
+	  "layout_type": "final_course",
+	  "duck_count": 3,
+	  "required_ducks": 3,
+	  "start_position": [
+		130,
+		470
+	  ],
+	  "home_position": [
+		1130,
+		350
+	  ],
+	  "available_items": {
+		"plank": 5,
+		"lily_pad": 2,
+		"fan": 2,
+		"bubble": 2
+	  },
+	  "star_positions": [
+		[
+		  330,
+		  430
+		],
+		[
+		  650,
+		  285
+		],
+		[
+		  1000,
+		  335
+		]
+	  ],
+	  "obstacles": [
+		{
+		  "type": "rock",
+		  "position": [
+			420,
+			500
+		  ],
+		  "size": [
+			75,
+			75
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "wall",
+		  "position": [
+			610,
+			410
+		  ],
+		  "size": [
+			44,
+			175
+		  ],
+		  "rotation": 0
+		},
+		{
+		  "type": "platform",
+		  "position": [
+			835,
+			355
+		  ],
+		  "size": [
+			210,
+			26
+		  ],
+		  "rotation": -7
+		},
+		{
+		  "type": "ceiling_block",
+		  "position": [
+			985,
+			200
+		  ],
+		  "size": [
+			250,
+			36
+		  ],
+		  "rotation": 0
+		}
+	  ],
+	  "placed_static_elements": [
+		{
+		  "type": "plank",
+		  "position": [
+			245,
+			505
+		  ],
+		  "rotation": -8
+		}
+	  ],
+	  "difficulty": 8,
+	  "game_mode": "tower_jump",
+	  "tower_jump": {
+		"world_height": 1450,
+		"start_position": [
+		  160,
+		  630
+		],
+		"goal_position": [
+		  1080,
+		  110
+		],
+		"platforms": [
+		  {
+			"position": [
+			  160,
+			  670
+			],
+			"size": [
+			  260,
+			  28
+			]
+		  },
+		  {
+			"position": [
+			  360,
+			  530
+			],
+			"size": [
+			  185,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  610,
+			  435
+			],
+			"size": [
+			  185,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  840,
+			  330
+			],
+			"size": [
+			  185,
+			  26
+			]
+		  },
+		  {
+			"position": [
+			  1080,
+			  235
+			],
+			"size": [
+			  235,
+			  26
+			]
+		  }
+		],
+		"star_positions": [
+		  [
+			360,
+			490
+		  ],
+		  [
+			610,
+			395
+		  ],
+		  [
+			840,
+			290
+		  ]
+		]
+	  }
+	}
+  ]
+}

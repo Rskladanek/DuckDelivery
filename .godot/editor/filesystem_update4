@@ -1,3 +1,4 @@
 res://data/levels.json
-res://scenes/ui/HUD.tscn
-res://scenes/ui/hud.gd
+res://scripts/gameplay/level_manager.gd
+res://scripts/minigames/tower_jump_game.gd
+res://scripts/systems/level_database.gd

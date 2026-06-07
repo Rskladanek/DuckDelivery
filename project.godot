@@ -19,6 +19,14 @@ run/main_scene="res://scenes/main/MainMenu.tscn"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://assets/ui/icon.svg"
 
+[autoload]
+
+GameState="*res://scripts/systems/game_state.gd"
+SaveSystem="*res://scripts/systems/save_system.gd"
+LevelDatabase="*res://scripts/systems/level_database.gd"
+LanguageManager="*res://scripts/systems/language_manager.gd"
+CustomLevelStorage="*res://scripts/systems/custom_level_storage.gd"
+
 [display]
 
 window/size/viewport_width=1280

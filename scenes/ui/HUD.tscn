@@ -1,6 +1,72 @@
-[gd_scene format=3 uid="uid://cycg4srsq3mg3"]
+[gd_scene load_steps=8 format=3 uid="uid://cycg4srsq3mg3"]
 
 [ext_resource type="Script" uid="uid://eqloy45tgfcq" path="res://scripts/ui/hud.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_win_panel"]
+bg_color = Color(1, 0.933333, 0.760784, 0.95)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0.176471, 0.231373, 0.290196, 0.25)
+shadow_size = 12
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_panel"]
+bg_color = Color(1, 0.941176, 0.780392, 0.97)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.631373, 0.388235, 0.180392, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.117647, 0.184314, 0.270588, 0.28)
+shadow_size = 14
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_panel"]
+bg_color = Color(0.0862745, 0.356863, 0.568627, 0.86)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0.176471, 0.231373, 0.290196, 0.16)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom_panel"]
+bg_color = Color(1, 0.941176, 0.780392, 0.94)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0.176471, 0.231373, 0.290196, 0.18)
+shadow_size = 7
+shadow_offset = Vector2(0, -2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_button"]
+bg_color = Color(1, 0.701961, 0.184314, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stop_button"]
+bg_color = Color(0.960784, 0.321569, 0.321569, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_reset_button"]
+bg_color = Color(0.368627, 0.682353, 0.956863, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [node name="HUD" type="CanvasLayer" unique_id=74261123]
 script = ExtResource("1")
@@ -18,24 +84,54 @@ mouse_filter = 2
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 76.0
+offset_bottom = 72.0
 grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_panel")
 
-[node name="MenuButton" type="Button" parent="Root/TopBar" unique_id=916447165]
+[node name="TopMargin" type="MarginContainer" parent="Root/TopBar"]
 layout_mode = 2
-text = "MENU"
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
 
-[node name="StatusLabel" type="Label" parent="Root/TopBar" unique_id=441389636]
+[node name="TopRow" type="HBoxContainer" parent="Root/TopBar/TopMargin"]
 layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LevelLabel" type="Label" parent="Root/TopBar/TopMargin/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
-text = "Status"
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.968627, 0.815686, 1)
+text = "Level: 1"
+vertical_alignment = 1
 
-[node name="SavedLabel" type="Label" parent="Root/TopBar" unique_id=1009423783]
+[node name="SavedLabel" type="Label" parent="Root/TopBar/TopMargin/TopRow" unique_id=1009423783]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.968627, 0.815686, 1)
+text = "Kaczki: 0/1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StarsLabel" type="Label" parent="Root/TopBar/TopMargin/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.968627, 0.815686, 1)
+text = "Gwiazdki: 0/3"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PauseButton" type="Button" parent="Root/TopBar/TopMargin/TopRow"]
+custom_minimum_size = Vector2(120, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Ducklings saved: 0/1"
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.145098, 0.0941176, 0.0392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_button")
+text = "PAUZA"
 
 [node name="BottomBar" type="PanelContainer" parent="Root" unique_id=1212489288]
 layout_mode = 1
@@ -43,21 +139,218 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -105.0
+offset_top = -124.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bottom_panel")
 
-[node name="Hint" type="Label" parent="Root/BottomBar" unique_id=1530870530]
+[node name="BottomMargin" type="MarginContainer" parent="Root/BottomBar"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Przeciągaj elementy myszką/palcem. PPM albo R podczas przeciągania = obrót."
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
 
-[node name="ResetButton" type="Button" parent="Root/BottomBar" unique_id=2021171812]
+[node name="BottomStack" type="VBoxContainer" parent="Root/BottomBar/BottomMargin"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "RESET"
+theme_override_constants/separation = 6
 
-[node name="StartButton" type="Button" parent="Root/BottomBar" unique_id=377714873]
+[node name="HintLabel" type="Label" parent="Root/BottomBar/BottomMargin/BottomStack"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.101961, 0.168627, 0.25098, 1)
+text = "Ustaw trasę dla kaczuszek. START rozpoczyna, STOP przerywa próbę, RESET przywraca poziom."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BottomRow" type="HBoxContainer" parent="Root/BottomBar/BottomMargin/BottomStack"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="StartButton" type="Button" parent="Root/BottomBar/BottomMargin/BottomStack/BottomRow" unique_id=377714873]
+custom_minimum_size = Vector2(180, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.145098, 0.0941176, 0.0392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_button")
 text = "START"
+
+[node name="StopButton" type="Button" parent="Root/BottomBar/BottomMargin/BottomStack/BottomRow"]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_stop_button")
+text = "STOP"
+
+[node name="ResetButton" type="Button" parent="Root/BottomBar/BottomMargin/BottomStack/BottomRow" unique_id=2021171812]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.0313726, 0.121569, 0.2, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_reset_button")
+text = "RESET"
+
+[node name="WinOverlay" type="ColorRect" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="WinCenter" type="CenterContainer" parent="Root/WinOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WinPanel" type="PanelContainer" parent="Root/WinOverlay/WinCenter"]
+custom_minimum_size = Vector2(460, 360)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_win_panel")
+
+[node name="WinMargin" type="MarginContainer" parent="Root/WinOverlay/WinCenter/WinPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 30
+
+[node name="WinBox" type="VBoxContainer" parent="Root/WinOverlay/WinCenter/WinPanel/WinMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="WinTitle" type="Label" parent="Root/WinOverlay/WinCenter/WinPanel/WinMargin/WinBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "POZIOM UKOŃCZONY!"
+horizontal_alignment = 1
+
+[node name="WinText" type="Label" parent="Root/WinOverlay/WinCenter/WinPanel/WinMargin/WinBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Wynik"
+horizontal_alignment = 1
+
+[node name="NextButton" type="Button" parent="Root/WinOverlay/WinCenter/WinPanel/WinMargin/WinBox"]
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "NASTĘPNY POZIOM"
+
+[node name="RepeatButton" type="Button" parent="Root/WinOverlay/WinCenter/WinPanel/WinMargin/WinBox"]
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "POWTÓRZ"
+
+[node name="MenuButton" type="Button" parent="Root/WinOverlay/WinCenter/WinPanel/WinMargin/WinBox"]
+custom_minimum_size = Vector2(330, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "MENU"
+
+[node name="PauseOverlay" type="ColorRect" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.0705882, 0.117647, 0.42)
+
+[node name="PauseCenter" type="CenterContainer" parent="Root/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PausePanel" type="PanelContainer" parent="Root/PauseOverlay/PauseCenter"]
+custom_minimum_size = Vector2(460, 430)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pause_panel")
+
+[node name="PauseMargin" type="MarginContainer" parent="Root/PauseOverlay/PauseCenter/PausePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 30
+
+[node name="PauseBox" type="VBoxContainer" parent="Root/PauseOverlay/PauseCenter/PausePanel/PauseMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="Root/PauseOverlay/PauseCenter/PausePanel/PauseMargin/PauseBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.160784, 0.101961, 0.0470588, 1)
+text = "PAUZA"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/PauseOverlay/PauseCenter/PausePanel/PauseMargin/PauseBox"]
+custom_minimum_size = Vector2(340, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.145098, 0.0941176, 0.0392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_button")
+text = "WZNÓW"
+
+[node name="PauseResetButton" type="Button" parent="Root/PauseOverlay/PauseCenter/PausePanel/PauseMargin/PauseBox"]
+custom_minimum_size = Vector2(340, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.0313726, 0.121569, 0.2, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_reset_button")
+text = "RESET POZIOMU"
+
+[node name="LevelSelectButton" type="Button" parent="Root/PauseOverlay/PauseCenter/PausePanel/PauseMargin/PauseBox"]
+custom_minimum_size = Vector2(340, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.145098, 0.0941176, 0.0392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_button")
+text = "WYBÓR POZIOMU"
+
+[node name="MainMenuButton" type="Button" parent="Root/PauseOverlay/PauseCenter/PausePanel/PauseMargin/PauseBox"]
+custom_minimum_size = Vector2(340, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.145098, 0.0941176, 0.0392157, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_button")
+text = "MENU GŁÓWNE"
+
+[node name="StoryOverlay" type="ColorRect" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 86.0
+offset_bottom = 170.0
+grow_horizontal = 2
+color = Color(0.0313726, 0.0705882, 0.117647, 0.42)
+
+[node name="StoryLabel" type="Label" parent="Root/StoryOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.968627, 0.815686, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

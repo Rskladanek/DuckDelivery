@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" path="res://scripts/gameplay/fan.gd" id="1"]
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fan"]
-size = Vector2(250, 95)
+size = Vector2(320, 120)
 
 [node name="Fan" type="Node2D"]
 script = ExtResource("1")
 
 [node name="Area2D" type="Area2D" parent="."]
-position = Vector2(120, 0)
+position = Vector2(150, 0)
 collision_layer = 0
 collision_mask = 2
 

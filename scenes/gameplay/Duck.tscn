@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/gameplay/duck.gd" id="1"]
 [sub_resource type="CircleShape2D" id="CircleShape2D_duck"]
-radius = 26.0
+radius = 31.0
 
 [node name="Duck" type="CharacterBody2D"]
 collision_layer = 2
